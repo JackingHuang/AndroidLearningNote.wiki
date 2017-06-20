@@ -1,5 +1,6 @@
-基本规则：
+ 基本规则：
     -keep class  com.xxx.packge.** 表示在此包下的类名不被混淆，但不包括子包的类名；
+
     -keep class  com.xxx.packge.** 表示在此包及子包下的类名均不被混淆；
     -keep class  com.xxx.packge.* 或(**){*;} 表示在此包或（子包）下的类名、方法、属性等不会被混淆；
     -keep class  * extends com.packge.xxxclass 表示继承该类的类名不会被混淆；
@@ -21,6 +22,7 @@
     java.lang.Object writeReplace();
     java.lang.Object readResolve();
 }保留Serializable序列化的类不被混淆
+
     # webView处理，项目中没有使用到webView忽略即可
    -keepclassmembers class fqcn.of.javascript.interface.for.webview {
     public *;
@@ -32,6 +34,7 @@
     -keepclassmembers class * extends android.webkit.webViewClient {
     public void *(android.webkit.webView, jav.lang.String);
 }
+
 # 代码混淆压缩比，在0~7之间，默认为5，一般不做修改
 -optimizationpasses 5
 
